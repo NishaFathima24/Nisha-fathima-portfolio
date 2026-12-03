@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nisha Fathima | Full Stack Developer</title>
+
+    <meta name="description"
+        content="Nisha Fathima - Computer Science and Engineering graduate interested in Full Stack Development, JavaScript, React and web technologies.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* GENERAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #080b18;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(8, 11, 24, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #252b42;
+        }
+
+        nav {
+            max-width: 1150px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #22d3ee;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #a78bfa;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* COMMON SECTION */
+
+        section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 100px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 45px;
+        }
+
+        .section-title span {
+            color: #a78bfa;
+        }
+
+        /* HOME SECTION */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 120px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 40%,
+                    rgba(124, 58, 237, 0.20),
+                    transparent 40%
+                );
+        }
+
+        .home-content {
+            max-width: 850px;
+        }
+
+        
+
+        .home-content h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .home-content h1 span {
+            color: #a78bfa;
+        }
+
+        .home-content h2 {
+            color: #cbd5e1;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            color: #aab4c8;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+        }
+
+        .secondary-btn {
+            border: 1px solid #a78bfa;
+            color: #a78bfa;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        /* ABOUT SECTION */
+
+        #about {
+            background: #0e1223;
+            max-width: 100%;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            color: #aab4c8;
+            text-align: center;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+        }
+
+        .highlight {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        /* SKILLS SECTION */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: #12172a;
+            border: 1px solid #262d46;
+            padding: 28px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: #a78bfa;
+        }
+
+        .skill-card h3 {
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        .skill-card p {
+            color: #aab4c8;
+            font-size: 14px;
+        }
+
+        /* EXPERIENCE SECTION */
+
+        #experience {
+            background: #0e1223;
+            max-width: 100%;
+        }
+
+        .experience-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .experience-card {
+            padding: 30px;
+            background: #151a30;
+            border-left: 4px solid #a78bfa;
+            border-radius: 10px;
+        }
+
+        .experience-card h3 {
+            color: #22d3ee;
+        }
+
+        .company {
+            color: #a78bfa;
+            margin: 8px 0;
+        }
+
+        .experience-card p {
+            color: #aab4c8;
+            margin-bottom: 12px;
+        }
+
+        /* PROJECT SECTION */
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            padding: 30px;
+            background: #12172a;
+            border: 1px solid #262d46;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #22d3ee;
+        }
+
+        .project-card h3 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #aab4c8;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #252044;
+            color: #c4b5fd;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 4px;
+        }
+
+        .status {
+            color: #22d3ee;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #22d3ee;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        /* EDUCATION SECTION */
+
+        #education {
+            background: #0e1223;
+            max-width: 100%;
+        }
+
+        .education-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .education-card {
+            background: #151a30;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #22d3ee;
+        }
+
+        .education-card h3 {
+            color: #a78bfa;
+        }
+
+        .education-card p {
+            color: #aab4c8;
+            margin-top: 8px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-container {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-container p {
+            color: #aab4c8;
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: #22d3ee;
+            border: 1px solid #22d3ee;
+            padding: 10px 20px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: #22d3ee;
+            color: #080b18;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #050711;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #101528;
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+                gap: 20px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            #home {
+                min-height: 100vh;
+                text-align: left;
+            }
+
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+
+            .home-content h2 {
+                font-size: 19px;
+            }
+
+            .home-content h1 {
+                font-size: 38px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                NISHA FATHIMA<span>.S</span>
+            </div>
+
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home" class="active">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#skills">Skills</a></li>
+
+                <li><a href="#experience">Experience</a></li>
+
+                <li><a href="#projects">Projects</a></li>
+
+                <li><a href="#education">Education</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <section id="home">
+
+        <div class="home-content">
+
+           
+
+            <h1>
+                Hi, 
+            </h1>
+
+            <h2>
+              I'm a Full Stack Developer
+            </h2>
+
+            <p>
+                Computer Science and Engineering graduate 
+                Interested in building responsive websites
+                and practical web applications using modern
+                web technologies. Passionate about learning,
+                problem-solving and developing user-friendly
+                digital solutions.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn primary-btn">
+                    View Projects
+                </a>
+
+                <a href="#contact" class="btn secondary-btn">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <div class="about-container">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <div class="about-content">
+
+                <p>
+                    I am a Computer Science and Engineering graduate
+                    from Prince Dr. K. Vasudevan College of Engineering
+                    and Technology with a CGPA of 8.2.
+                </p>
+
+                <p>
+                    I completed a Web Development internship at
+                    APM Kingstrack Pvt Ltd, where I gained exposure
+                    to web development practices and professional
+                    working environments.
+                </p>
+
+                <p>
+                    I am currently strengthening my knowledge
+                    in <span class="highlight">Full Stack Development</span>,
+                    focusing on HTML, CSS, JavaScript, React,
+                    Node.js and MongoDB.
+                </p>
+
+                <p>
+                    My career objective is to become a skilled
+                    Full Stack Developer and contribute to
+                    meaningful software development projects.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <h2 class="section-title">
+            Technical <span>Skills</span>
+        </h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+
+                <h3>Frontend Development</h3>
+
+                <p>
+                    HTML5, CSS3, JavaScript, Bootstrap, React
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>Backend Development</h3>
+
+                <p>
+                    Node.js, Express.js, REST API Fundamentals
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>Database</h3>
+
+                <p>
+                    MongoDB, MongoDB Atlas, SQL Fundamentals
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>Programming</h3>
+
+                <p>
+                    JavaScript, Programming Fundamentals,
+                    Problem Solving
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>Development Tools</h3>
+
+                <p>
+                    Visual Studio Code, Git, GitHub,
+                    MongoDB Compass
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <h3>Currently Learning</h3>
+
+                <p>
+                    Full Stack Development, React,
+                    Backend Development
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE SECTION -->
+
+    <section id="experience">
+
+        <div class="experience-container">
+
+            <h2 class="section-title">
+                Internship <span>Experience</span>
+            </h2>
+
+            <div class="experience-card">
+
+                <h3>Web Development Intern</h3>
+
+                <div class="company">
+                    APM Kingstrack Pvt Ltd
+                </div>
+
+                <p>
+                    Gained practical exposure to web development
+                    concepts and web-based solutions.
+                </p>
+
+                <p>
+                    Learned about frontend development practices
+                    and the process of developing and maintaining
+                    websites.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT SECTION -->
+
+    <section id="projects">
+
+        <h2 class="section-title">
+            My <span>Projects</span>
+        </h2>
+
+        <div class="projects-container">
+
+
+            <div class="project-card">
+
+                <h3>JobTrack - Job Application Tracker</h3>
+
+                <p>
+                    A web application designed to help users
+                    organize job applications and monitor
+                    their application progress.
+                </p>
+
+                <span class="project-tag">React</span>
+
+                <span class="project-tag">Node.js</span>
+
+                <span class="project-tag">MongoDB</span>
+
+                <div class="status">
+                    In Progress
+                </div>
+
+            </div>
+
+
+            <div class="project-card">
+
+                <h3>Personal Developer Portfolio</h3>
+
+                <p>
+                    A responsive single-page portfolio website
+                    showcasing professional information,
+                    education, technical skills, internship
+                    experience and projects.
+                </p>
+
+                <span class="project-tag">HTML</span>
+
+                <span class="project-tag">CSS</span>
+
+                <span class="project-tag">JavaScript</span>
+
+                <div class="status">
+                    Personal Project
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION SECTION -->
+
+    <section id="education">
+
+        <div class="education-container">
+
+            <h2 class="section-title">
+                <span>Education</span>
+            </h2>
+
+            <div class="education-card">
+
+                <h3>
+                    Bachelor of Engineering
+                    - Computer Science and Engineering
+                </h3>
+
+                <p>
+                    Prince Dr. K. Vasudevan College of Engineering
+                    and Technology
+                </p>
+
+                <p>
+                    CGPA: 8.2
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+
+        <div class="contact-container">
+
+            <h2 class="section-title">
+                Contact <span>Me</span>
+            </h2>
+
+            <p>
+                I am interested in Full Stack Developer
+                opportunities, professional learning
+                and collaborative projects.
+                Feel free to connect with me.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="mailto:nishanishafathima0@gmail.com">
+                    Email Me
+                </a>
+
+                <a href="https://github.com/NishaFathima24"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/nisha-fathima-a8716224a/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            Nisha Fathima | Full Stack Developer
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // 1. SELECT HTML ELEMENTS
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        // 2. MOBILE MENU CLICK EVENT
+
+        menuBtn.addEventListener("click", function() {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // 3. CLOSE MENU WHEN CLICKING A LINK
+
+        const links = document.querySelectorAll(".nav-links a");
+
+        links.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.classList.remove("show");
+
+                menuBtn.textContent = "☰";
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // 4. ACTIVE NAVIGATION LINK
+
+        const sections = document.querySelectorAll("section");
+
+        window.addEventListener("scroll", function() {
+
+            let current = "";
+
+            sections.forEach(function(section) {
+
+                const sectionTop = section.offsetTop - 150;
+
+                if (window.scrollY >= sectionTop) {
+
+                    current = section.getAttribute("id");
+
+                }
+
+            });
+
+
+            links.forEach(function(link) {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + current) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
+
+        });
+
+
+        // 5. AUTOMATIC FOOTER YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+
+</html>
